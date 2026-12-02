@@ -53,6 +53,10 @@ SPDX-License-Identifier: AGPL-3.0-only
 								</div>
 							</div>
 						</div>
+						<div :class="$style.maintoc">
+							<span :class="$style.maintocLabel">{{ i18n.ts._pages.tableOfContents }}</span>
+							<MkPageToC :content="page.content"/>
+						</div>
 						<div :class="$style.pageContent">
 							<XPage :page="page"/>
 						</div>
@@ -127,6 +131,7 @@ import { useRouter } from '@/router.js';
 import { prefer } from '@/preferences.js';
 import { getPluginHandlers } from '@/plugin.js';
 import { Paginator } from '@/utility/paginator.js';
+import MkPageToC from '@/components/MkPageToC.vue';
 
 const router = useRouter();
 
@@ -374,6 +379,10 @@ definePage(() => ({
 	gap: 1.5rem;
 
 	min-width: 100%;
+
+	@media (max-width: 650px) {
+		flex-direction: column-reverse;
+	}
 }
 
 .pageMainContainer {
@@ -479,6 +488,23 @@ definePage(() => ({
 			margin-left: auto;
 		}
 	}
+}
+
+.maintoc {
+	overflow-x: auto;
+	padding: 1rem;
+	margin-bottom: 1.5rem;
+	border-radius: 8px;
+	background: var(--MI_THEME-panelHighlight);
+
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.maintocLabel {
+	font-size: 1.15rem;
+	font-weight: bold;
 }
 
 .pageContent {

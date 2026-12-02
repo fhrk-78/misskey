@@ -22,6 +22,7 @@
 	</div>
 	<div class="_panel _gaps_s" :class="$style.pageSubChildren">
 		<div :class="$style.pageSubBottomArea">
+			<MkA v-if="page.userId === $i?.id" v-tooltip="i18n.ts._pages.editThisPage" :to="`/pages/edit/${page.id}`" class="_button" :class="$style.generalActionButton"><i class="ti ti-pencil ti-fw"></i></MkA>
 			<button v-tooltip="i18n.ts.copyLink" class="_button" :class="$style.generalActionButton" @click="copyLinkHandler"><i class="ti ti-link ti-fw"></i></button>
 			<button v-tooltip="i18n.ts.share" class="_button" :class="$style.generalActionButton" @click="shareHandler"><i class="ti ti-share ti-fw"></i></button>
 		</div>
@@ -32,8 +33,8 @@
 <script setup lang="ts">
 import * as Misskey from 'misskey-js';
 import { i18n } from '@/i18n';
-
 import MkPageToC from '@/components/MkPageToC.vue';
+import { $i } from '@/i';
 
 defineProps<{
 	page: Misskey.entities.Page,
@@ -51,6 +52,11 @@ defineProps<{
 	box-sizing: border-box;
 
 	z-index: 99;
+
+	@media (max-width: 650px) {
+		width: 100%;
+		display: none;
+	}
 }
 
 .pageSubChildren {
@@ -120,5 +126,24 @@ defineProps<{
 	display: flex;
 	gap: 1rem;
 	justify-content: center;
+}
+
+.generalActionButton {
+	height: 2.5rem;
+	width: 2.5rem;
+	text-align: center;
+	border-radius: 99rem;
+
+	& :global(.ti) {
+		line-height: 2.5rem;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--MI_THEME-accentedBg);
+		color: var(--MI_THEME-accent);
+		text-decoration: none;
+		outline: none;
+	}
 }
 </style>
