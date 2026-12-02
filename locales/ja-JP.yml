@@ -2887,6 +2887,7 @@ _pages:
   contentBlocks: "コンテンツ"
   inputBlocks: "入力"
   specialBlocks: "特殊"
+  tableOfContents: "目次"
   blocks:
     text: "テキスト"
     textarea: "テキストエリア"
