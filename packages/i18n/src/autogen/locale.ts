@@ -10939,6 +10939,10 @@ export interface Locale extends ILocale {
          * 特殊
          */
         "specialBlocks": string;
+        /**
+         * 目次
+         */
+        "tableOfContents": string;
         "blocks": {
             /**
              * テキスト

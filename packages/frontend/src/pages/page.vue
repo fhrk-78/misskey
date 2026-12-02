@@ -4,17 +4,17 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <template>
-<PageWithHeader :actions="headerActions" :tabs="headerTabs" :class="$style.pageRoot">
-	<div :class="$style.pageLayout">
-		<div class="_spacer" style="--MI_SPACER-w: 800px;">
-			<Transition
-				:enterActiveClass="prefer.s.animation ? $style.fadeEnterActive : ''"
-				:leaveActiveClass="prefer.s.animation ? $style.fadeLeaveActive : ''"
-				:enterFromClass="prefer.s.animation ? $style.fadeEnterFrom : ''"
-				:leaveToClass="prefer.s.animation ? $style.fadeLeaveTo : ''"
-				mode="out-in"
-			>
-				<div v-if="page" :key="page.id" class="_gaps">
+<PageWithHeader :actions="headerActions" :tabs="headerTabs">
+	<div class="_spacer" style="--MI_SPACER-w: 800px;">
+		<Transition
+			:enterActiveClass="prefer.s.animation ? $style.fadeEnterActive : ''"
+			:leaveActiveClass="prefer.s.animation ? $style.fadeLeaveActive : ''"
+			:enterFromClass="prefer.s.animation ? $style.fadeEnterFrom : ''"
+			:leaveToClass="prefer.s.animation ? $style.fadeLeaveTo : ''"
+			mode="out-in"
+		>
+			<div v-if="page" :key="page.id" :class="$style.pageTwoColumn">
+				<div class="_gaps" :class="$style.pageMainContainer">
 					<div :class="$style.pageMain">
 						<div :class="$style.pageBanner">
 							<div :class="$style.pageBannerBgRoot">
@@ -53,6 +53,10 @@ SPDX-License-Identifier: AGPL-3.0-only
 								</div>
 							</div>
 						</div>
+						<div :class="$style.maintoc">
+							<span :class="$style.maintocLabel">{{ i18n.ts._pages.tableOfContents }}</span>
+							<MkPageToC :content="page.content"/>
+						</div>
 						<div :class="$style.pageContent">
 							<XPage :page="page"/>
 						</div>
@@ -68,6 +72,14 @@ SPDX-License-Identifier: AGPL-3.0-only
 								<button v-if="$i" v-click-anime class="_button" :class="$style.generalActionButton" @click="showMenu"><i class="ti ti-dots ti-fw"></i></button>
 							</div>
 						</div>
+						<div :class="$style.pageUser">
+							<MkAvatar :user="page.user" :class="$style.avatar" link preview/>
+							<MkA :to="`/@${username}`">
+								<MkUserName :user="page.user" :class="$style.name"/>
+								<MkAcct :user="page.user" :class="$style.acct"/>
+							</MkA>
+						<!--<MkFollowButton v-if="!$i || $i.id != page.user.id" :user="page.user!" :inline="true" :transparent="false" :full="true" :class="$style.follow"/>-->
+						</div>
 						<div :class="$style.pageDate">
 							<div><i class="ti ti-clock"></i> {{ i18n.ts.createdAt }}: <MkTime :time="page.createdAt" mode="detail"/></div>
 							<div v-if="page.createdAt != page.updatedAt"><i class="ti ti-clock-edit"></i> {{ i18n.ts.updatedAt }}: <MkTime :time="page.updatedAt" mode="detail"/></div>
@@ -82,26 +94,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 						</MkPagination>
 					</MkContainer>
 				</div>
-				<MkError v-else-if="error" @retry="fetchPage()"/>
-				<MkLoading v-else/>
-			</Transition>
-		</div>
-		<div v-if="page" :class="$style.pageSub" class="_panel _gaps">
-			<h2 :class="$style.pageSubHeading">{{ i18n.ts.pageAuthor }}</h2>
-			<div :class="$style.pageSubUser">
-				<MkA :to="`/@${page.user.username}`" :class="$style.pageSubProfile">
-					<MkAvatar :user="page.user" :class="$style.pageSubAvatar" indicator preview/>
-					<span :class="$style.pageSubNames">
-						<MkUserName :user="page.user" :class="$style.pageSubName" :nowrap="false"/>
-						<MkAcct :user="page.user" :class="$style.pageSubAcct"/>
-					</span>
-				</MkA>
-				<MkA :to="`/@${page.user.username}`" class="_button" :class="$style.pageSubLink">
-					{{ i18n.ts.profile }}
-					<i class="ti ti-arrow-up-right"></i>
-				</MkA>
+				<XAside :page="page" :copyLinkHandler="copyLink" :shareHandler="share"/>
 			</div>
-		</div>
+			<MkError v-else-if="error" @retry="fetchPage()"/>
+			<MkLoading v-else/>
+		</Transition>
 	</div>
 </PageWithHeader>
 </template>
@@ -112,11 +109,13 @@ import * as Misskey from 'misskey-js';
 import { url } from '@@/js/config.js';
 import type { MenuItem } from '@/types/menu.js';
 import XPage from '@/components/page/page.vue';
+import XAside from '@/components/page/page.aside.vue';
 import MkButton from '@/components/MkButton.vue';
 import * as os from '@/os.js';
 import { misskeyApi } from '@/utility/misskey-api.js';
 import MkMediaImage from '@/components/MkMediaImage.vue';
 import MkImgWithBlurhash from '@/components/MkImgWithBlurhash.vue';
+import MkFollowButton from '@/components/MkFollowButton.vue';
 import MkContainer from '@/components/MkContainer.vue';
 import MkPagination from '@/components/MkPagination.vue';
 import MkPagePreview from '@/components/MkPagePreview.vue';
@@ -132,6 +131,7 @@ import { useRouter } from '@/router.js';
 import { prefer } from '@/preferences.js';
 import { getPluginHandlers } from '@/plugin.js';
 import { Paginator } from '@/utility/paginator.js';
+import MkPageToC from '@/components/MkPageToC.vue';
 
 const router = useRouter();
 
@@ -373,16 +373,21 @@ definePage(() => ({
 	}
 }
 
-.pageRoot {
-	position: relative;
+.pageTwoColumn {
+	display: flex;
+	align-items: flex-start;
+	gap: 1.5rem;
+
+	min-width: 100%;
+
+	@media (max-width: 650px) {
+		flex-direction: column-reverse;
+	}
 }
 
-.pageLayout {
-	display: grid;
-	grid-template-columns: minmax(0, 800px) 260px;
-	justify-content: center;
-	align-items: start;
-	gap: var(--MI-margin);
+.pageMainContainer {
+	width: 100%;
+	flex: 1;
 }
 
 .pageMain {
@@ -485,6 +490,23 @@ definePage(() => ({
 	}
 }
 
+.maintoc {
+	overflow-x: auto;
+	padding: 1rem;
+	margin-bottom: 1.5rem;
+	border-radius: 8px;
+	background: var(--MI_THEME-panelHighlight);
+
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.maintocLabel {
+	font-size: 1.15rem;
+	font-weight: bold;
+}
+
 .pageContent {
 	contain: content;
 	margin-bottom: 1.5rem;
@@ -505,88 +527,43 @@ definePage(() => ({
 	}
 }
 
-.pageDate {
+.pageUser {
+	display: flex;
+	align-items: center;
+
+	border-top: 1px solid var(--MI_THEME-divider);
+	padding-top: 1.5rem;
 	margin-bottom: 1.5rem;
-}
 
-.pageSub {
-	position: sticky;
-
-	top: 72px;
-	padding: 2rem;
-	width: 260px;
-	box-sizing: border-box;
-
-	z-index: 99;
-}
-
-.pageSubHeading {
-	font-size: 1rem;
-	margin: 0;
-}
-
-.pageSubUser {
-	display: flex;
-	flex-direction: column;
-	gap: var(--MI-margin);
-}
-
-.pageSubProfile {
-	display: flex;
-	align-items: center;
-	gap: var(--MI-marginHalf);
-	min-width: 0;
-}
-
-.pageSubAvatar {
-	width: 3rem;
-	height: 3rem;
-	flex: 0 0 auto;
-}
-
-.pageSubNames {
-	min-width: 0;
-}
-
-.pageSubName,
-.pageSubAcct {
-	display: block;
-}
-
-.pageSubName {
-	font-weight: 700;
-}
-
-.pageSubAcct {
-	font-size: 90%;
-	opacity: 0.7;
-}
-
-.pageSubLink {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--MI-marginHalf);
-	padding: 0.6rem;
-	border-radius: var(--MI-radius);
-	background: var(--MI_THEME-buttonBg);
-
-	&:hover {
-		background: var(--MI_THEME-buttonHoverBg);
-		text-decoration: none;
-	}
-}
-
-@media (max-width: 1200px) {
-	.pageLayout {
+	.avatar,
+	.name,
+	.acct {
 		display: block;
 	}
 
-	.pageSub {
-		position: static;
-		width: min(800px, calc(100% - var(--MI-margin) - var(--MI-margin)));
-		margin: 0 auto var(--MI-margin);
+	.avatar {
+		width: 4rem;
+		height: 4rem;
+		margin-right: 1rem;
 	}
+
+	.name {
+		font-size: 110%;
+		font-weight: 700;
+	}
+
+	.acct {
+		font-size: 90%;
+		opacity: 0.7;
+	}
+
+	.follow {
+		margin-left: auto;
+	}
+}
+
+.pageDate {
+	margin-bottom: 1.5rem;
 }
 
 .pageLinks {
