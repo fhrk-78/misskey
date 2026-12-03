@@ -559,6 +559,17 @@ import type {
 	PagesCreateRequest,
 	PagesCreateResponse,
 	PagesDeleteRequest,
+	PagesDraftsCreateRequest,
+	PagesDraftsCreateResponse,
+	PagesDraftsDeleteRequest,
+	PagesDraftsListRequest,
+	PagesDraftsListResponse,
+	PagesDraftsPublishRequest,
+	PagesDraftsPublishResponse,
+	PagesDraftsShowRequest,
+	PagesDraftsShowResponse,
+	PagesDraftsUpdateRequest,
+	PagesDraftsUpdateResponse,
 	PagesFeaturedResponse,
 	PagesLikeRequest,
 	PagesShowRequest,
@@ -949,6 +960,7 @@ export type Endpoints = {
 	'i/export-following': { req: IExportFollowingRequest; res: EmptyResponse };
 	'i/export-mute': { req: EmptyRequest; res: EmptyResponse };
 	'i/export-notes': { req: EmptyRequest; res: EmptyResponse };
+	'i/export-pages': { req: EmptyRequest; res: EmptyResponse };
 	'i/export-user-lists': { req: EmptyRequest; res: EmptyResponse };
 	'i/favorites': { req: IFavoritesRequest; res: IFavoritesResponse };
 	'i/gallery/likes': { req: IGalleryLikesRequest; res: IGalleryLikesResponse };
@@ -1038,6 +1050,12 @@ export type Endpoints = {
 	'page-push': { req: PagePushRequest; res: EmptyResponse };
 	'pages/create': { req: PagesCreateRequest; res: PagesCreateResponse };
 	'pages/delete': { req: PagesDeleteRequest; res: EmptyResponse };
+	'pages/drafts/create': { req: PagesDraftsCreateRequest; res: PagesDraftsCreateResponse };
+	'pages/drafts/delete': { req: PagesDraftsDeleteRequest; res: EmptyResponse };
+	'pages/drafts/list': { req: PagesDraftsListRequest; res: PagesDraftsListResponse };
+	'pages/drafts/publish': { req: PagesDraftsPublishRequest; res: PagesDraftsPublishResponse };
+	'pages/drafts/show': { req: PagesDraftsShowRequest; res: PagesDraftsShowResponse };
+	'pages/drafts/update': { req: PagesDraftsUpdateRequest; res: PagesDraftsUpdateResponse };
 	'pages/featured': { req: EmptyRequest; res: PagesFeaturedResponse };
 	'pages/like': { req: PagesLikeRequest; res: EmptyResponse };
 	'pages/show': { req: PagesShowRequest; res: PagesShowResponse };

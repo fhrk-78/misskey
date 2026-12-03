@@ -8858,6 +8858,10 @@ export interface Locale extends ILocale {
          */
         "thisIsModifiedVersion": ParameterizedString<"name">;
         /**
+         * 更新履歴
+         */
+        "changeLog": string;
+        /**
          * Misskeyを翻訳
          */
         "translation": string;
@@ -10606,6 +10610,10 @@ export interface Locale extends ILocale {
          */
         "userLists": string;
         /**
+         * ページ (WXR)
+         */
+        "pages": string;
+        /**
          * ミュートしているユーザーを除外
          */
         "excludeMutingUsers": string;
@@ -10839,6 +10847,38 @@ export interface Locale extends ILocale {
          * ページを見る
          */
         "viewPage": string;
+        /**
+         * 下書きの編集
+         */
+        "editDraft": string;
+        /**
+         * 下書き保存
+         */
+        "saveDraft": string;
+        /**
+         * 下書きを保存しました
+         */
+        "draftSaved": string;
+        /**
+         * 下書きを削除しました
+         */
+        "draftDeleted": string;
+        /**
+         * 下書きを削除
+         */
+        "deleteDraft": string;
+        /**
+         * 下書きを削除しますか？
+         */
+        "deleteDraftAreYouSure": string;
+        /**
+         * 公開中のページの下書き
+         */
+        "draftOfPublishedPage": string;
+        /**
+         * ページを公開しました
+         */
+        "pagePublished": string;
         /**
          * いいね
          */

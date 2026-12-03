@@ -47,6 +47,18 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</MkFolder>
 			</SearchMarker>
 
+			<SearchMarker :keywords="['page', 'pages', 'wordpress', 'wxr']">
+				<MkFolder>
+					<template #icon><i class="ti ti-file-text"></i></template>
+					<template #label><SearchLabel>{{ i18n.ts._exportOrImport.pages }}</SearchLabel></template>
+					<MkFolder :defaultOpen="true">
+						<template #label>{{ i18n.ts.export }}</template>
+						<template #icon><i class="ti ti-download"></i></template>
+						<MkButton primary :class="$style.button" inline @click="exportPages()"><i class="ti ti-download"></i> {{ i18n.ts.export }}</MkButton>
+					</MkFolder>
+				</MkFolder>
+			</SearchMarker>
+
 			<SearchMarker :keywords="['following', 'users']">
 				<MkFolder>
 					<template #icon><i class="ti ti-users"></i></template>
@@ -230,6 +242,10 @@ const exportMuting = () => {
 
 const exportAntennas = () => {
 	misskeyApi('i/export-antennas', {}).then(onExportSuccess).catch(onError);
+};
+
+const exportPages = () => {
+	misskeyApi('i/export-pages', {}).then(onExportSuccess).catch(onError);
 };
 
 const importFollowing = async (ev: PointerEvent) => {

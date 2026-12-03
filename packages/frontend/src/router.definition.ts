@@ -309,6 +309,10 @@ export const ROUTE_DEF = [{
 	component: page(() => import('@/pages/page-editor/page-editor.vue')),
 	loginRequired: true,
 }, {
+	path: '/pages/draft/:initDraftId',
+	component: page(() => import('@/pages/page-editor/page-editor.vue')),
+	loginRequired: true,
+}, {
 	path: '/pages',
 	component: page(() => import('@/pages/pages.vue')),
 }, {

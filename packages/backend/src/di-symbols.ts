@@ -56,6 +56,7 @@ export const DI = {
 	accessTokensRepository: Symbol('accessTokensRepository'),
 	signinsRepository: Symbol('signinsRepository'),
 	pagesRepository: Symbol('pagesRepository'),
+	pageDraftsRepository: Symbol('pageDraftsRepository'),
 	pageLikesRepository: Symbol('pageLikesRepository'),
 	galleryPostsRepository: Symbol('galleryPostsRepository'),
 	galleryLikesRepository: Symbol('galleryLikesRepository'),

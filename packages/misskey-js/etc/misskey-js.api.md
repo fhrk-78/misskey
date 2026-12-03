@@ -2103,6 +2103,17 @@ declare namespace entities {
         PagesCreateRequest,
         PagesCreateResponse,
         PagesDeleteRequest,
+        PagesDraftsCreateRequest,
+        PagesDraftsCreateResponse,
+        PagesDraftsDeleteRequest,
+        PagesDraftsListRequest,
+        PagesDraftsListResponse,
+        PagesDraftsPublishRequest,
+        PagesDraftsPublishResponse,
+        PagesDraftsShowRequest,
+        PagesDraftsShowResponse,
+        PagesDraftsUpdateRequest,
+        PagesDraftsUpdateResponse,
         PagesFeaturedResponse,
         PagesLikeRequest,
         PagesShowRequest,
@@ -2239,6 +2250,7 @@ declare namespace entities {
         InviteCode,
         Page,
         PageBlock,
+        PageDraft,
         Channel,
         QueueCount,
         QueueMetrics,
@@ -3163,6 +3175,9 @@ type Page = components['schemas']['Page'];
 type PageBlock = components['schemas']['PageBlock'];
 
 // @public (undocumented)
+type PageDraft = components['schemas']['PageDraft'];
+
+// @public (undocumented)
 type PageEvent = {
     pageId: Page['id'];
     event: string;
@@ -3182,6 +3197,39 @@ type PagesCreateResponse = operations['pages___create']['responses']['200']['con
 
 // @public (undocumented)
 type PagesDeleteRequest = operations['pages___delete']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsCreateRequest = operations['pages___drafts___create']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsCreateResponse = operations['pages___drafts___create']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsDeleteRequest = operations['pages___drafts___delete']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsListRequest = operations['pages___drafts___list']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsListResponse = operations['pages___drafts___list']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsPublishRequest = operations['pages___drafts___publish']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsPublishResponse = operations['pages___drafts___publish']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsShowRequest = operations['pages___drafts___show']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsShowResponse = operations['pages___drafts___show']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsUpdateRequest = operations['pages___drafts___update']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type PagesDraftsUpdateResponse = operations['pages___drafts___update']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
 type PagesFeaturedResponse = operations['pages___featured']['responses']['200']['content']['application/json'];
