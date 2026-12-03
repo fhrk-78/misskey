@@ -8858,7 +8858,7 @@ export interface Locale extends ILocale {
          */
         "thisIsModifiedVersion": ParameterizedString<"name">;
         /**
-         * 変更履歴
+         * 更新履歴
          */
         "changeLog": string;
         /**
