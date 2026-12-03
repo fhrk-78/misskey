@@ -13,6 +13,12 @@ This repository has modified fork of [misskey-dev/misskey](https://github.com/mi
 
 Change logs has contained in [CHANGELOG_FORK.md](./CHANGELOG_FORK.md)
 
+既存の環境に導入するときはマイグレーションを実行
+
+```bash
+pnpm --filter backend exec typeorm migration:run -d ormconfig.js
+```
+
 ---
 
 <a href="https://misskey-hub.net/servers/">

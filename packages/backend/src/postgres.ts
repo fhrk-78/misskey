@@ -47,6 +47,7 @@ import { MiNoteReaction } from '@/models/NoteReaction.js';
 import { MiNoteThreadMuting } from '@/models/NoteThreadMuting.js';
 import { MiNoteDraft } from '@/models/NoteDraft.js';
 import { MiPage } from '@/models/Page.js';
+import { MiPageDraft } from '@/models/PageDraft.js';
 import { MiPageLike } from '@/models/PageLike.js';
 import { MiPasswordResetRequest } from '@/models/PasswordResetRequest.js';
 import { MiPoll } from '@/models/Poll.js';
@@ -207,6 +208,7 @@ export const entities = [
 	MiNoteThreadMuting,
 	MiNoteDraft,
 	MiPage,
+	MiPageDraft,
 	MiPageLike,
 	MiGalleryPost,
 	MiGalleryLike,

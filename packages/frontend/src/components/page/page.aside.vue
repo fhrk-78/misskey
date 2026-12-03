@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: syuilo and misskey-project
+SPDX-License-Identifier: AGPL-3.0-only
+-->
+
 <template>
 <div :class="$style.pageSub" class="_gaps">
 	<div class="_panel _gaps_s" :class="$style.pageSubChildren">

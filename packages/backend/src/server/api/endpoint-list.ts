@@ -355,6 +355,12 @@ export * as 'notifications/test-notification' from './endpoints/notifications/te
 export * as 'page-push' from './endpoints/page-push.js';
 export * as 'pages/create' from './endpoints/pages/create.js';
 export * as 'pages/delete' from './endpoints/pages/delete.js';
+export * as 'pages/drafts/create' from './endpoints/pages/drafts/create.js';
+export * as 'pages/drafts/delete' from './endpoints/pages/drafts/delete.js';
+export * as 'pages/drafts/list' from './endpoints/pages/drafts/list.js';
+export * as 'pages/drafts/publish' from './endpoints/pages/drafts/publish.js';
+export * as 'pages/drafts/show' from './endpoints/pages/drafts/show.js';
+export * as 'pages/drafts/update' from './endpoints/pages/drafts/update.js';
 export * as 'pages/featured' from './endpoints/pages/featured.js';
 export * as 'pages/like' from './endpoints/pages/like.js';
 export * as 'pages/show' from './endpoints/pages/show.js';

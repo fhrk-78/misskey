@@ -45,6 +45,7 @@ import {
 	MiNoteThreadMuting,
 	MiNoteDraft,
 	MiPage,
+	MiPageDraft,
 	MiPageLike,
 	MiPasswordResetRequest,
 	MiPoll,
@@ -346,6 +347,12 @@ const $pagesRepository: Provider = {
 	inject: [DI.db],
 };
 
+const $pageDraftsRepository: Provider = {
+	provide: DI.pageDraftsRepository,
+	useFactory: (db: DataSource) => db.getRepository(MiPageDraft).extend(miRepository as MiRepository<MiPageDraft>),
+	inject: [DI.db],
+};
+
 const $pageLikesRepository: Provider = {
 	provide: DI.pageLikesRepository,
 	useFactory: (db: DataSource) => db.getRepository(MiPageLike).extend(miRepository as MiRepository<MiPageLike>),
@@ -590,6 +597,7 @@ const $reversiGamesRepository: Provider = {
 		$accessTokensRepository,
 		$signinsRepository,
 		$pagesRepository,
+		$pageDraftsRepository,
 		$pageLikesRepository,
 		$galleryPostsRepository,
 		$galleryLikesRepository,
@@ -668,6 +676,7 @@ const $reversiGamesRepository: Provider = {
 		$accessTokensRepository,
 		$signinsRepository,
 		$pagesRepository,
+		$pageDraftsRepository,
 		$pageLikesRepository,
 		$galleryPostsRepository,
 		$galleryLikesRepository,

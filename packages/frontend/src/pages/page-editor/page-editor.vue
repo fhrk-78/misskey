@@ -8,9 +8,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<div class="_spacer" style="--MI_SPACER-w: 700px;">
 		<div class="jqqmcavi">
 			<MkButton v-if="pageId && author != null" class="button" inline type="routerLink" :to="`/@${ author.username }/pages/${ currentName }`"><i class="ti ti-external-link"></i> {{ i18n.ts._pages.viewPage }}</MkButton>
-			<MkButton v-if="!readonly" inline primary class="button" @click="save"><i class="ti ti-device-floppy"></i> {{ i18n.ts.save }}</MkButton>
-			<MkButton v-if="pageId" inline class="button" @click="duplicate"><i class="ti ti-copy"></i> {{ i18n.ts.duplicate }}</MkButton>
-			<MkButton v-if="pageId && !readonly" inline class="button" danger @click="del"><i class="ti ti-trash"></i> {{ i18n.ts.delete }}</MkButton>
+			<MkButton v-if="!readonly" inline primary class="button" @click="save"><i class="ti ti-device-floppy"></i> {{ draftId ? i18n.ts.publish : i18n.ts.save }}</MkButton>
+			<MkButton v-if="!readonly" inline class="button" @click="saveDraft"><i class="ti ti-file-pencil"></i> {{ i18n.ts._pages.saveDraft }}</MkButton>
+			<MkButton v-if="pageId && !draftId" inline class="button" @click="duplicate"><i class="ti ti-copy"></i> {{ i18n.ts.duplicate }}</MkButton>
+			<MkButton v-if="draftId" inline class="button" danger @click="deleteDraft"><i class="ti ti-trash"></i> {{ i18n.ts._pages.deleteDraft }}</MkButton>
+			<MkButton v-else-if="pageId && !readonly" inline class="button" danger @click="del"><i class="ti ti-trash"></i> {{ i18n.ts.delete }}</MkButton>
 		</div>
 
 		<div v-if="tab === 'settings'">
@@ -81,6 +83,7 @@ const props = defineProps<{
 	initPageId?: string;
 	initPageName?: string;
 	initUser?: string;
+	initDraftId?: string;
 }>();
 
 const tab = ref('settings');
@@ -88,6 +91,7 @@ const author = ref<Misskey.entities.User | null>($i);
 const readonly = ref(false);
 const page = ref<Misskey.entities.Page | null>(null);
 const pageId = ref<string | null>(null);
+const draftId = ref<string | null>(null);
 const currentName = ref<string | null>(null);
 const title = ref('');
 const summary = ref<string | null>(null);
@@ -138,6 +142,30 @@ function getSaveOptions(): Misskey.entities.PagesCreateRequest {
 async function save() {
 	const options = getSaveOptions();
 
+	if (draftId.value) {
+		const published = await os.apiWithDialog('pages/drafts/publish', {
+			draftId: draftId.value,
+		}, undefined, {
+			'0fdd08fd-a71d-4b24-a9a0-d1fd80e22114': {
+				title: i18n.ts.somethingHappened,
+				text: i18n.ts._pages.nameAlreadyExists,
+			},
+		});
+
+		draftId.value = null;
+		pageId.value = published.id;
+		currentName.value = published.name;
+
+		mainRouter.replace('/pages/edit/:initPageId', {
+			params: {
+				initPageId: published.id,
+			},
+		});
+
+		os.toast(i18n.ts._pages.pagePublished);
+		return;
+	}
+
 	if (pageId.value) {
 		const updateOptions: Misskey.entities.PagesUpdateRequest = {
 			pageId: pageId.value,
@@ -167,6 +195,59 @@ async function save() {
 				initPageId: pageId.value,
 			},
 		});
+	}
+}
+
+async function saveDraft() {
+	const options = getSaveOptions();
+
+	if (draftId.value) {
+		await os.apiWithDialog('pages/drafts/update', {
+			draftId: draftId.value,
+			...options,
+		});
+	} else {
+		const created = await os.apiWithDialog('pages/drafts/create', {
+			...options,
+			pageId: pageId.value,
+		});
+
+		draftId.value = created.id;
+
+		mainRouter.replace('/pages/draft/:initDraftId', {
+			params: {
+				initDraftId: created.id,
+			},
+		});
+	}
+
+	os.toast(i18n.ts._pages.draftSaved);
+}
+
+async function deleteDraft() {
+	if (!draftId.value) return;
+
+	const { canceled } = await os.confirm({
+		type: 'warning',
+		text: i18n.ts._pages.deleteDraftAreYouSure,
+	});
+
+	if (canceled) return;
+
+	await os.apiWithDialog('pages/drafts/delete', {
+		draftId: draftId.value,
+	});
+
+	os.toast(i18n.ts._pages.draftDeleted);
+
+	if (pageId.value) {
+		mainRouter.replace('/pages/edit/:initPageId', {
+			params: {
+				initPageId: pageId.value,
+			},
+		});
+	} else {
+		mainRouter.replace('/pages');
 	}
 }
 
@@ -261,6 +342,33 @@ function removeEyeCatchingImage() {
 }
 
 async function init() {
+	if (props.initDraftId) {
+		const draft = await misskeyApi('pages/drafts/show', {
+			draftId: props.initDraftId,
+		});
+
+		draftId.value = draft.id;
+		pageId.value = draft.pageId;
+		author.value = draft.user;
+		title.value = draft.title;
+		name.value = draft.name;
+		summary.value = draft.summary;
+		font.value = draft.font;
+		hideTitleWhenPinned.value = draft.hideTitleWhenPinned;
+		alignCenter.value = draft.alignCenter;
+		content.value = draft.content;
+		eyeCatchingImageId.value = draft.eyeCatchingImageId;
+
+		if (draft.pageId) {
+			const page = await misskeyApi('pages/show', {
+				pageId: draft.pageId,
+			});
+			currentName.value = page.name;
+		}
+
+		return;
+	}
+
 	if (props.initPageId) {
 		page.value = await misskeyApi('pages/show', {
 			pageId: props.initPageId,
@@ -310,7 +418,8 @@ const headerTabs = computed(() => [{
 }]);
 
 definePage(() => ({
-	title: props.initPageId ? i18n.ts._pages.editPage
+	title: props.initDraftId ? i18n.ts._pages.editDraft
+	: props.initPageId ? i18n.ts._pages.editPage
 	: props.initPageName && props.initUser ? i18n.ts._pages.readPage
 	: i18n.ts._pages.newPage,
 	icon: 'ti ti-pencil',

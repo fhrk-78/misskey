@@ -79,6 +79,7 @@ import { ChatService } from './ChatService.js';
 import { RegistryApiService } from './RegistryApiService.js';
 import { ReversiService } from './ReversiService.js';
 import { PageService } from './PageService.js';
+import { PageDraftService } from './PageDraftService.js';
 
 import { ChartLoggerService } from './chart/ChartLoggerService.js';
 import FederationChart from './chart/charts/federation.js';
@@ -123,6 +124,7 @@ import { NoteReactionEntityService } from './entities/NoteReactionEntityService.
 import { NoteDraftEntityService } from './entities/NoteDraftEntityService.js';
 import { NotificationEntityService } from './entities/NotificationEntityService.js';
 import { PageEntityService } from './entities/PageEntityService.js';
+import { PageDraftEntityService } from './entities/PageDraftEntityService.js';
 import { PageLikeEntityService } from './entities/PageLikeEntityService.js';
 import { SigninEntityService } from './entities/SigninEntityService.js';
 import { UserEntityService } from './entities/UserEntityService.js';
@@ -231,6 +233,7 @@ const $ChatService: Provider = { provide: 'ChatService', useExisting: ChatServic
 const $RegistryApiService: Provider = { provide: 'RegistryApiService', useExisting: RegistryApiService };
 const $ReversiService: Provider = { provide: 'ReversiService', useExisting: ReversiService };
 const $PageService: Provider = { provide: 'PageService', useExisting: PageService };
+const $PageDraftService: Provider = { provide: 'PageDraftService', useExisting: PageDraftService };
 
 const $ChartLoggerService: Provider = { provide: 'ChartLoggerService', useExisting: ChartLoggerService };
 const $FederationChart: Provider = { provide: 'FederationChart', useExisting: FederationChart };
@@ -276,6 +279,7 @@ const $NoteReactionEntityService: Provider = { provide: 'NoteReactionEntityServi
 const $NoteDraftEntityService: Provider = { provide: 'NoteDraftEntityService', useExisting: NoteDraftEntityService };
 const $NotificationEntityService: Provider = { provide: 'NotificationEntityService', useExisting: NotificationEntityService };
 const $PageEntityService: Provider = { provide: 'PageEntityService', useExisting: PageEntityService };
+const $PageDraftEntityService: Provider = { provide: 'PageDraftEntityService', useExisting: PageDraftEntityService };
 const $PageLikeEntityService: Provider = { provide: 'PageLikeEntityService', useExisting: PageLikeEntityService };
 const $SigninEntityService: Provider = { provide: 'SigninEntityService', useExisting: SigninEntityService };
 const $UserEntityService: Provider = { provide: 'UserEntityService', useExisting: UserEntityService };
@@ -384,6 +388,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		RegistryApiService,
 		ReversiService,
 		PageService,
+		PageDraftService,
 
 		ChartLoggerService,
 		FederationChart,
@@ -429,6 +434,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		NoteDraftEntityService,
 		NotificationEntityService,
 		PageEntityService,
+		PageDraftEntityService,
 		PageLikeEntityService,
 		SigninEntityService,
 		UserEntityService,
@@ -535,6 +541,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		$RegistryApiService,
 		$ReversiService,
 		$PageService,
+		$PageDraftService,
 
 		$ChartLoggerService,
 		$FederationChart,
@@ -580,6 +587,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		$NoteDraftEntityService,
 		$NotificationEntityService,
 		$PageEntityService,
+		$PageDraftEntityService,
 		$PageLikeEntityService,
 		$SigninEntityService,
 		$UserEntityService,
@@ -686,6 +694,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		RegistryApiService,
 		ReversiService,
 		PageService,
+		PageDraftService,
 
 		FederationChart,
 		NotesChart,
@@ -730,6 +739,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		NoteDraftEntityService,
 		NotificationEntityService,
 		PageEntityService,
+		PageDraftEntityService,
 		PageLikeEntityService,
 		SigninEntityService,
 		UserEntityService,
@@ -835,6 +845,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		$RegistryApiService,
 		$ReversiService,
 		$PageService,
+		$PageDraftService,
 
 		$FederationChart,
 		$NotesChart,
@@ -879,6 +890,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		$NoteDraftEntityService,
 		$NotificationEntityService,
 		$PageEntityService,
+		$PageDraftEntityService,
 		$PageLikeEntityService,
 		$SigninEntityService,
 		$UserEntityService,
