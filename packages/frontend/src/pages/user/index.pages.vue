@@ -38,7 +38,7 @@ const props = defineProps<{
 }>();
 
 const paginator = markRaw(new Paginator('users/pages', {
-	limit: 5,
+	limit: 3,
 	computedParams: computed(() => ({
 		userId: props.user.id,
 	})),
