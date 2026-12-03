@@ -182,6 +182,11 @@ describe('ページの下書き', () => {
 		await expectApiError('pages/drafts/publish', { draftId: created.id }, bob, 'NO_SUCH_PAGE_DRAFT');
 	});
 
+	test('Pagesのエクスポートをリクエストできる', async () => {
+		const res = await api('i/export-pages', {}, alice);
+		assert.strictEqual(res.status, 204);
+	});
+
 	test('他人のページを対象にした下書きは作成できない', async () => {
 		const page = await createPage('bobs-page', bob);
 

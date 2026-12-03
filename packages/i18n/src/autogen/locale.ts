@@ -8858,6 +8858,10 @@ export interface Locale extends ILocale {
          */
         "thisIsModifiedVersion": ParameterizedString<"name">;
         /**
+         * 変更履歴
+         */
+        "changeLog": string;
+        /**
          * Misskeyを翻訳
          */
         "translation": string;
@@ -10605,6 +10609,10 @@ export interface Locale extends ILocale {
          * リスト
          */
         "userLists": string;
+        /**
+         * ページ (WXR)
+         */
+        "pages": string;
         /**
          * ミュートしているユーザーを除外
          */

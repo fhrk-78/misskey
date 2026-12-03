@@ -211,6 +211,7 @@ const exportEntityName = {
 	following: i18n.ts.following,
 	muting: i18n.ts.mutedUsers,
 	note: i18n.ts.notes,
+	page: i18n.ts.pages,
 	userList: i18n.ts.lists,
 } as const satisfies Record<ExportCompletedNotification['exportedEntity'], string>;
 

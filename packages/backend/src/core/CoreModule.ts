@@ -80,6 +80,7 @@ import { RegistryApiService } from './RegistryApiService.js';
 import { ReversiService } from './ReversiService.js';
 import { PageService } from './PageService.js';
 import { PageDraftService } from './PageDraftService.js';
+import { PageExportService } from './PageExportService.js';
 
 import { ChartLoggerService } from './chart/ChartLoggerService.js';
 import FederationChart from './chart/charts/federation.js';
@@ -389,6 +390,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		ReversiService,
 		PageService,
 		PageDraftService,
+		PageExportService,
 
 		ChartLoggerService,
 		FederationChart,
@@ -695,6 +697,7 @@ const $ApQuestionService: Provider = { provide: 'ApQuestionService', useExisting
 		ReversiService,
 		PageService,
 		PageDraftService,
+		PageExportService,
 
 		FederationChart,
 		NotesChart,

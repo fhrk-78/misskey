@@ -336,6 +336,22 @@ export class QueueService {
 	}
 
 	@bindThis
+	public createExportPagesJob(user: ThinUser) {
+		return this.dbQueue.add('exportPages', {
+			user: { id: user.id },
+		}, {
+			removeOnComplete: {
+				age: 3600 * 24 * 7, // keep up to 7 days
+				count: 30,
+			},
+			removeOnFail: {
+				age: 3600 * 24 * 7, // keep up to 7 days
+				count: 100,
+			},
+		});
+	}
+
+	@bindThis
 	public createExportClipsJob(user: ThinUser) {
 		return this.dbQueue.add('exportClips', {
 			user: { id: user.id },
