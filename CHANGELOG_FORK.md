@@ -1,4 +1,4 @@
-## UnReleased
+## 2026.11.1-hapi.4 on 2026-12-03
 
 - Fix: `/about-misskey`に更新履歴へのリンクを追加
 - Feat: ページのWXR形式でのエクスポート
